@@ -45,12 +45,13 @@ export default function ProductPreview() {
   }, [tour, visible, reduced]);
   useEffect(() => {
     if (!active) return;
-    const interval = window.setInterval(() => setElapsed(value => {
-      if (mode === 3 && value + 1 >= Number(duration) * 60) setActive(false);
-      return value + 1;
-    }), 1000);
-    return () => window.clearInterval(interval);
-  }, [active, mode, duration]);
+    const timeout = window.setTimeout(() => {
+      const next = elapsed + 1;
+      setElapsed(next);
+      if (mode === 3 && next >= Number(duration) * 60) setActive(false);
+    }, 1000);
+    return () => window.clearTimeout(timeout);
+  }, [active, mode, duration, elapsed]);
   return <div className={`preview-scene ${floatingPaused ? 'floating-paused' : ''}`} ref={scene}>
     <div className="preview-ground-shadow" aria-hidden="true" />
     <div className="orbit orbit-one" /><div className="orbit orbit-two" />
@@ -66,7 +67,8 @@ export default function ProductPreview() {
           setTab(next);
           if (next === 'settings') setTour(false);
           event.currentTarget.querySelector<HTMLButtonElement>(`#${next}-tab`)?.focus();
-        }}><button id="session-tab" role="tab" aria-selected={tab === 'session'} aria-controls="session-panel" onClick={() => setTab('session')}>Session</button><button id="settings-tab" role="tab" aria-selected={tab === 'settings'} aria-controls="settings-panel" onClick={() => { setTour(false); setTab('settings'); }}>Settings</button></div>
+        }}><button id="session-tab" tabIndex={tab === 'session' ? 0 : -1} role="tab" aria-selected={tab === 'session'} aria-controls="session-panel" onClick={() => setTab('session')}>Session</button><button id="settings-tab" tabIndex={tab === 'settings' ? 0 : -1} role="tab" aria-selected={tab === 'settings'} aria-controls="settings-panel" onClick={() => { setTour(false); setTab('settings'); }}>Settings</button></div>
+        <div className="preview-panels">
         <div id="settings-panel" role="tabpanel" aria-labelledby="settings-tab" hidden={tab !== 'settings'}><SettingsPreview /></div>
         <div id="session-panel" role="tabpanel" aria-labelledby="session-tab" hidden={tab !== 'session'}>
         <div className={`session-status ${active ? '' : 'paused'}`}><div className="power-icon"><Power size={24} /></div><div><strong>{active ? 'Your computer is staying awake' : 'Sleep prevention is paused'}</strong><span>{active ? 'Stay focused. We’ve got the rest.' : 'Ready when you are.'}</span></div><span className="status-dot" /></div>
@@ -74,9 +76,11 @@ export default function ProductPreview() {
         <div className="mode-list">{modes.map((item, index) => <button key={item.name} aria-pressed={mode === index} className={`mode-option ${mode === index ? 'selected' : ''}`} onClick={() => { setTour(false); setMode(index); setElapsed(0); }}><item.icon size={20} /><span><strong>{item.name}</strong><small>{item.detail}</small></span><span className="radio">{mode === index && <Check size={11} />}</span></button>)}</div>
         <div className="preview-context"><div key={mode} className="mode-context">{mode === 2 ? 'macOS: extended Full Lock requires Advanced Mode.' : modes[mode].detail}</div></div>
         <label className={`duration-label ${mode === 3 ? '' : 'duration-hidden'}`} aria-hidden={mode !== 3}>Session duration<select disabled={mode !== 3} value={duration} onChange={event => { setTour(false); setDuration(event.target.value); setElapsed(0); }}><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option></select><ChevronDown size={12}/></label>
-        <div className="session-details"><div><span><Activity size={12} /> ELAPSED TIME</span><strong>{String(Math.floor(elapsed / 3600)).padStart(2, '0')}<b>:</b>{String(Math.floor(elapsed / 60) % 60).padStart(2, '0')}<b>:</b>{String(elapsed % 60).padStart(2, '0')}</strong></div><div><span>SESSION</span><strong className="session-mode">{mode === 3 ? `${duration} minutes` : 'Until you stop it'}</strong></div></div>
+        <div className="session-details"><div><span><Activity size={12} /> ELAPSED TIME</span><strong>{String(Math.floor(elapsed / 3600)).padStart(2, '0')}<b>:</b>{String(Math.floor(elapsed / 60) % 60).padStart(2, '0')}<b>:</b><span className="timer-second" key={elapsed}>{String(elapsed % 60).padStart(2, '0')}</span></strong></div><div><span>SESSION</span><strong className="session-mode" key={mode}>{mode === 3 ? `${duration} minutes` : 'Until you stop it'}</strong></div></div>
         <button className="stop-button" onClick={() => { setTour(false); if (!active) setElapsed(0); setActive(!active); }}><Power size={15} />{active ? 'Stop sleep prevention' : 'Start sleep prevention'}</button>
         <div className="preview-tour"><button disabled={reduced} aria-pressed={tour} onClick={() => setTour(!tour)}>{tour ? 'Pause mode tour' : 'Play mode tour'} <span aria-hidden="true">{tour ? 'Ⅱ' : '▷'}</span></button></div>
+        <div className="tour-status"><span>{tour ? `Mode tour · ${mode + 1} of 4` : 'Choose a mode or play the guided tour'}</span><div className="tour-track" aria-hidden="true">{tour && <span key={mode} style={{ animationPlayState: visible && !reduced ? 'running' : 'paused' }} />}</div></div>
+        </div>
         </div>
         <p className="preview-disclaimer">Interactive demonstration · does not change your device</p>
       </div>
