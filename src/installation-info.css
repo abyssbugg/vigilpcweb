@@ -1,0 +1,40 @@
+.requirements-section { padding-top: 16px; padding-bottom: 64px; }
+.requirements-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.requirements-card { padding: 24px; border: 1px solid #3c4c30; border-radius: 24px; background: linear-gradient(140deg, #202a1a, #151d11); }
+.requirements-title { display: flex; align-items: center; gap: 12px; color: #c3ed99; margin-bottom: 20px; }
+.requirements-title h3 { font-size: 18px; color: #e1edda; }
+.requirements-card > p { color: #a7b69b; font-size: 12px; line-height: 1.8; }
+.requirements-caveat { margin-top: 20px; padding-top: 16px; border-top: 1px solid #3a482f; color: #bed0b0; font-size: 11px; line-height: 1.8; }
+.requirements-disclaimer { border: 1px solid #3b4a30; background: #192215; border-radius: 20px; padding: 24px; margin-top: 16px; }
+.requirements-disclaimer strong { font-size: 12px; font-weight: 500; color: #d5e6c8; }
+.requirements-disclaimer p { font-size: 12px; color: #a2b295; line-height: 1.8; margin-top: 8px; }
+.requirements-disclaimer a, .release-intro a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; font-size: 11px; color: #c3ed99; }
+.release-section { padding-top: 16px; padding-bottom: 72px; }
+.release-date { padding: 8px 12px; border-radius: 999px; border: 1px solid #4b603b; font-size: 9px; letter-spacing: .8px; color: #b6cda5; }
+.release-preview { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; padding: 32px; border: 1px solid #3b4b30; border-radius: 28px; background: #182114; }
+.release-tag { color: #bbd7a7; font-size: 10px; }
+.release-intro h3 { font-family: 'Manrope', sans-serif; font-size: 26px; line-height: 1.3; margin-top: 16px; }
+.release-intro > p { color: #a5b698; font-size: 12px; line-height: 1.8; margin-top: 16px; }
+.release-highlights { display: flex; flex-direction: column; gap: 24px; }
+.release-highlights article { display: flex; gap: 16px; }
+.release-highlights svg { color: #c3ed99; flex-shrink: 0; margin-top: 2px; }
+.release-highlights h3 { color: #dcead1; font-size: 13px; }
+.release-highlights p { color: #a6b79a; font-size: 12px; line-height: 1.8; margin-top: 8px; }
+.release-limitations { border: 1px solid #38492b; border-radius: 18px; background: #141c10; margin-top: 16px; }
+.release-limitations summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 24px; font-size: 12px; color: #c7ddba; cursor: pointer; list-style: none; }
+.release-limitations summary::-webkit-details-marker { display: none; }
+.release-limitations summary:focus-visible { outline: 2px solid #c3ed99; outline-offset: 4px; border-radius: 18px; }
+.release-limitations summary svg { transition: transform 200ms; }
+.release-limitations[open] summary svg { transform: rotate(180deg); }
+.release-limitations p { padding: 0 24px 24px; font-size: 12px; line-height: 1.8; color: #a6b89a; }
+.faq-list .faq-item button { min-height: 56px; }
+@media (max-width: 800px) {
+  .requirements-grid { grid-template-columns: 1fr; }
+  .release-preview { gap: 24px; }
+}
+@media (max-width: 600px) {
+  .requirements-section, .release-section { padding-bottom: 48px; }
+  .release-preview { grid-template-columns: 1fr; padding: 24px; }
+  .release-date { font-size: 8px; }
+  .release-intro h3 { font-size: 24px; }
+}

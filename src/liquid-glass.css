@@ -1,0 +1,78 @@
+.liquid-glass-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 50px;
+  padding: 16px 28px;
+  border: 1px solid #d5f4b880;
+  border-radius: 24px;
+  background: linear-gradient(165deg, #d9f7bd30 0%, #a6cf8220 45%, #5c7b3930 70%, #a5d57d38), #24331fdb;
+  color: #f0f9e9;
+  box-shadow: inset 0 2px 2px #efffd675, inset 0 -2px 3px #9dc57635, 0 8px 24px #0005, 0 0 24px #bfe99a18;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 250ms, box-shadow 250ms, background-color 250ms;
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  backdrop-filter: blur(12px) saturate(130%);
+}
+.liquid-glass-reflection {
+  position: absolute;
+  top: 0;
+  left: 7%;
+  right: 7%;
+  height: 48%;
+  border-radius: 0 0 50% 50%;
+  background: linear-gradient(#ffffff20, #ffffff03);
+  pointer-events: none;
+}
+.liquid-glass-content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.liquid-glass-sheen {
+  position: absolute;
+  inset: -50% -60%;
+  background: linear-gradient(110deg, transparent 35%, #f0ffd92b 48%, transparent 60%);
+  transform: translateX(-45%);
+  pointer-events: none;
+  transition: transform 700ms var(--motion-ease);
+}
+.liquid-glass-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 1px 0 0 #efffd627, inset -1px 0 0 #efffd627;
+  pointer-events: none;
+}
+.liquid-glass-button:focus-visible {
+  outline: 2px solid #c3ed99;
+  outline-offset: 5px;
+}
+.liquid-glass-button:focus-visible .liquid-glass-sheen { transform: translateX(25%); }
+.liquid-glass-compact { min-height: 44px; padding: 10px 16px; font-size: 12px; border-radius: 20px; }
+.download-section > .liquid-glass-button { margin-top: 26px; }
+@media (hover: hover) and (pointer: fine) {
+  .liquid-glass-button:hover {
+    border-color: #d5f4b8cc;
+    background-color: #31442a;
+    box-shadow: inset 0 2px 2px #efffd699, inset 0 -2px 3px #9dc57650, 0 12px 32px #0004, 0 0 32px #bfe99a30;
+  }
+  .liquid-glass-button:hover .liquid-glass-sheen { transform: translateX(25%); }
+}
+@media (max-width: 600px) {
+  .liquid-glass-button { padding: 13px 16px; font-size: 12px; }
+  .site-header > .liquid-glass-button { margin-left: auto; margin-right: 8px; font-size: 10px; padding: 10px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass-sheen { display: none; }
+  .liquid-glass-button { transition: none; }
+}
