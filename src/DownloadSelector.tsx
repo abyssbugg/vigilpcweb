@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ArrowUpRight, Command, Monitor, Terminal, X } from 'lucide-react';
 
 const platforms = [
@@ -21,10 +21,9 @@ export default function DownloadSelector({ open, onClose }: { open: boolean; onC
   return <dialog className="download-dialog" ref={dialog} onClose={onClose} onClick={event => { if (event.target === event.currentTarget) onClose(); }} aria-labelledby="download-title" aria-describedby="download-description">
     <div className="download-dialog-inner">
       <button className="dialog-close" aria-label="Close download selector" onClick={onClose}><X size={20} /></button>
-      <div className="eyebrow">FIND YOUR NEXT SESSION</div>
       <h2 id="download-title">Choose your platform.</h2>
       <p id="download-description">Check official releases for a download that matches your computer.</p>
-      <div className="platform-options" aria-label="Choose operating system">{platforms.map((item, index) => <button key={item.name} aria-pressed={platform === index} className={platform === index ? 'selected' : ''} onClick={() => setPlatform(index)}><item.icon size={24}/>{item.name}</button>)}</div>
+      <div className="platform-options" role="group" aria-label="Choose operating system" style={{ '--segment': platform } as CSSProperties}><span className="platform-indicator" aria-hidden="true" />{platforms.map((item, index) => <button key={item.name} aria-pressed={platform === index} className={platform === index ? 'selected' : ''} onClick={() => setPlatform(index)}><item.icon size={16}/>{item.name}</button>)}</div>
       <div className="download-platform-note" aria-live="polite"><strong>{platforms[platform].name} · before you download</strong><p>{platforms[platform].note}</p></div>
       <a className="dialog-release-link" href="https://github.com/abyssbugg/vigilpc/releases" target="_blank" rel="noreferrer">Check {platforms[platform].name} release availability <ArrowUpRight size={16}/></a>
       <p className="download-availability">Published installers could not be independently verified. This opens the official release page, not a direct installer.</p>
