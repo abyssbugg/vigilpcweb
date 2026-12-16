@@ -110,7 +110,8 @@ Rules:
 | 3D product stage | Hero preview only. It rests at a slight angle (about 9° tilt, 11° turn) with depth layers: back glow, window, caption floating in front. It glides in over 1.3s on load and turns to face the viewer as you scroll, with one light sweep across the glass. Off for reduced motion and when the visitor pauses preview motion. |
 | 3D section reveal | Sections tip up from a 5° tilt as they enter, once only. |
 
-- **3D limits:** no other element gets scroll-linked 3D. No cursor-driven tilt. Angles never exceed 12°, so text stays readable.
+- **3D limits:** scroll-linked 3D is reserved for the hero stage and the "What sleep interrupts" story. No cursor-driven tilt. Preview angles never exceed 12°, so text stays readable.
+- **Scroll story:** one pinned chapter sequence (about 3.4 screens tall). A 3D monitor turns up to 22° while the caption beside it stays flat and readable. It has three chapters: working, the display sleeping (the room dims), and VigilPC waking it (one green ripple and a bloom, the page's third and only extra light source). It always carries an "Illustration only" note. With reduced motion it becomes a static three-step list next to the awake state.
 
 - **Banned:** parallax, cursor-following effects, autoplaying carousels, looping or typing text, bounce easing.
 - **Reduced motion:** no ambient motion, no reveals (content is visible immediately), no tour autoplay, and instant state changes.
