@@ -53,12 +53,15 @@ body { overflow-x: clip; }
 .scroll-reveal {
   opacity: 0;
   translate: 0 14px;
-  transition: opacity var(--motion-enter) var(--motion-ease), translate var(--motion-enter) var(--motion-ease);
+  transform: perspective(1400px) rotateX(5deg);
+  transform-origin: 50% 100%;
+  transition: opacity var(--motion-enter) var(--motion-ease), translate var(--motion-enter) var(--motion-ease), transform 900ms var(--motion-ease);
   transition-delay: var(--reveal-delay, 0ms);
 }
 .scroll-reveal.revealed, .scroll-reveal:focus-within {
   opacity: 1;
   translate: 0 0;
+  transform: none;
 }
 .hero-copy > * {
   animation: hero-enter 900ms var(--motion-ease) backwards;
@@ -67,7 +70,6 @@ body { overflow-x: clip; }
 .hero-copy > :nth-child(3) { animation-delay: 220ms; }
 .hero-copy > :nth-child(4) { animation-delay: 340ms; }
 .hero-copy > :nth-child(5) { animation-delay: 420ms; }
-.preview-scene { animation: hero-enter 1000ms var(--motion-ease) 220ms backwards; }
 .motion-enabled .app-window {
   animation: window-float 11s ease-in-out infinite;
   animation-play-state: paused;
@@ -194,7 +196,7 @@ section[id] { scroll-margin-top: 32px; }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .scroll-reveal { opacity: 1; translate: none; }
+  .scroll-reveal { opacity: 1; translate: none; transform: none; }
   .button:hover,
   .button:active, .header-download:hover { transform: none; }
 }

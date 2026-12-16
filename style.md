@@ -107,6 +107,10 @@ Rules:
 | Press | Scale to 0.97. |
 | Ambient | Preview float (8px over 11s) and glow drift (14s). Paused when offscreen, on hover or focus, by the pause control, and when the tab is hidden. |
 | Mode change | The selected indicator slides between rows. Context text crossfades over 320ms. |
+| 3D product stage | Hero preview only. It rests at a slight angle (about 9° tilt, 11° turn) with depth layers: back glow, window, caption floating in front. It glides in over 1.3s on load and turns to face the viewer as you scroll, with one light sweep across the glass. Off for reduced motion and when the visitor pauses preview motion. |
+| 3D section reveal | Sections tip up from a 5° tilt as they enter, once only. |
+
+- **3D limits:** no other element gets scroll-linked 3D. No cursor-driven tilt. Angles never exceed 12°, so text stays readable.
 
 - **Banned:** parallax, cursor-following effects, autoplaying carousels, looping or typing text, bounce easing.
 - **Reduced motion:** no ambient motion, no reveals (content is visible immediately), no tour autoplay, and instant state changes.

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import SettingsPreview from '@/SettingsPreview';
 import { Activity, ArrowUpRight, Check, ChevronDown, Coffee, Monitor, Moon, Power, Settings, Shield, Timer } from 'lucide-react';
 
@@ -20,6 +21,16 @@ export default function ProductPreview() {
   const [visible, setVisible] = useState(false);
   const [reduced, setReduced] = useState(false);
   const scene = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
+  const still = Boolean(prefersReduced) || floatingPaused;
+  const { scrollYProgress } = useScroll({ target: scene, offset: ['start start', 'end start'] });
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
+  const rotateX = useTransform(progress, [0, 0.6], [9, 0]);
+  const rotateY = useTransform(progress, [0, 0.6], [-11, 0]);
+  const scale = useTransform(progress, [0, 0.6], [0.97, 1.02]);
+  const lift = useTransform(progress, [0, 1], [0, -48]);
+  const sheen = useTransform(progress, [0, 0.7], ['-70%', '170%']);
+  const camera = still ? undefined : { rotateX, rotateY, scale, y: lift };
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => { setReduced(preference.matches); if (preference.matches) setTour(false); };
@@ -54,7 +65,10 @@ export default function ProductPreview() {
   }, [active, mode, duration, elapsed]);
   return <div className={`preview-scene ${floatingPaused ? 'floating-paused' : ''}`} ref={scene}>
     <div className="preview-ground-shadow" aria-hidden="true" />
+    <motion.div className="preview-stage" style={camera}>
+    <motion.div className="preview-depth" initial={prefersReduced ? false : { opacity: 0, rotateX: 26, y: 64 }} animate={{ opacity: 1, rotateX: 0, y: 0 }} transition={{ duration: 1.3, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}>
     <div className="app-window">
+      {!still && <motion.span className="window-sheen" style={{ x: sheen }} aria-hidden="true" />}
       <div className="window-title"><div className="traffic-lights"><i /><i /><i /></div><span>VigilPC</span><Settings size={14} /></div>
       <div className="app-content">
         <div className="app-heading"><div className="app-brand"><Coffee size={22} /><span>VigilPC</span></div><span className="app-version">DESKTOP PREVIEW</span></div>
@@ -85,6 +99,8 @@ export default function ProductPreview() {
       <div className="window-footer"><span><span className={active ? 'status-dot' : 'inactive-dot'} /> {active ? 'Sleep prevention active' : 'Ready to start'}</span><span>Made for your flow <ArrowUpRight size={11}/></span></div>
     </div>
     <div className="floating-badge"><div><Timer size={20}/></div><span>On your terms.<strong>Not your computer’s.</strong></span></div>
+    </motion.div>
+    </motion.div>
     <button className="preview-motion-toggle" disabled={reduced} aria-pressed={floatingPaused} onClick={() => setFloatingPaused(!floatingPaused)}>{reduced ? 'Motion reduced' : floatingPaused ? 'Resume preview motion' : 'Pause preview motion'}</button>
   </div>;
 }

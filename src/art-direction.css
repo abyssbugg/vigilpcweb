@@ -294,3 +294,22 @@ main > section:not(.hero):not(.download-section) { padding-top: 64px; padding-bo
 @media (prefers-reduced-motion: reduce) {
   .mode-indicator, .platform-indicator, .site-header { transition: none; }
 }
+
+/* Cinematic 3D product stage */
+.preview-scene { perspective: 1600px; perspective-origin: 50% 35%; }
+.preview-stage, .preview-depth { position: relative; transform-style: preserve-3d; will-change: transform; }
+.preview-depth::before {
+  content: ''; position: absolute; inset: 8% 6% -6%; border-radius: 24px; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 40%, rgb(191 233 154 / .12), transparent 70%);
+  filter: blur(32px); transform: translateZ(-120px);
+}
+.preview-depth .floating-badge { transform: translateZ(90px) rotate(3deg); }
+.window-sheen {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 45%; z-index: 3; pointer-events: none;
+  background: linear-gradient(105deg, transparent 20%, rgb(239 255 214 / .07) 50%, transparent 80%);
+  mix-blend-mode: screen;
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview-stage, .preview-depth { will-change: auto; }
+  .preview-depth .floating-badge { transform: rotate(3deg); }
+}
